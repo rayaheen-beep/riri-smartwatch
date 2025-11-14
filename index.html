@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riri Smartwatch - مشروع الجامعة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #06d6a0;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --text: #334155;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.1);
+        }
+        
+        .profile {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 2rem;
+        }
+        
+        .profile-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 4px solid rgba(255,255,255,0.3);
+            margin: 0 auto 1.5rem;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        
+        .profile h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .profile p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 0.3rem;
+        }
+        
+        /* Sections */
+        section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            display: inline-block;
+            padding-bottom: 15px;
+            position: relative;
+            font-weight: 700;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: var(--gradient);
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            border-radius: 2px;
+        }
+        
+        /* Project Intro */
+        .project-hero {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: var(--gradient);
+            border-radius: 0 0 0 100px;
+            opacity: 0.1;
+        }
+        
+        .project-hero h3 {
+            font-size: 2.8rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+        
+        .project-hero p {
+            font-size: 1.3rem;
+            color: var(--text);
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.8;
+        }
+        
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.6rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .feature-card ul {
+            list-style-type: none;
+        }
+        
+        .feature-card li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-right: 2rem;
+            color: var(--text);
+        }
+        
+        .feature-card li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        /* Highlight Section */
+        .highlight-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            position: relative;
+        }
+        
+        .highlight-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="%23ffffff" opacity="0.1"><polygon points="1000,100 1000,0 0,100"></polygon></svg>');
+            background-size: cover;
+        }
+        
+        .highlight-section .section-title h2 {
+            color: white;
+        }
+        
+        .highlight-section .section-title h2::after {
+            background: white;
+        }
+        
+        .size-feature, .sensor-feature {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .size-images, .sensor-images {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .size-img, .sensor-img {
+            background: rgba(255,255,255,0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .size-img:hover, .sensor-img:hover {
+            transform: scale(1.05);
+        }
+        
+        .image-placeholder {
+            width: 120px;
+            height: 160px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        @media (max-width: 768px) {
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .project-hero {
+                padding: 2rem;
+            }
+            
+            .project-hero h3 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="profile fade-in">
+                <div class="profile-img">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <h1>رياحين جمعة شعيب</h1>
+                <p>قسم هندسة الانتاج والمعادن</p>
+                <p>فرع CAD/CAM - المرحلة الثالثة</p>
+            </div>
+        </div>
+    </header>
+
+    <section>
+        <div class="container">
+            <div class="project-hero fade-in">
+                <h3>Riri Smartwatch</h3>
+                <p>ساعة ذكية متطورة تجمع بين الأناقة والتكنولوجيا المتقدمة لتوفير مراقبة صحية دقيقة وشاملة</p>
+            </div>
+            
+            <div class="section-title fade-in">
+                <h2>فكرة المشروع وخصائصه</h2>
+            </div>
+            
+            <div class="features">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3>مراقبة مستوى السكر في الدم</h3>
+                    <ul>
+                        <li>قياس دقيق لمستوى السكر وليس تقريبي</li>
+                        <li>نظام متابعة خاص لمرضى السكري</li>
+                        <li>تنبيه فوري عند ارتفاع أو انخفاض السكر الخطير</li>
+                        <li>كشف حالات الإغماء المرتبطة بتغيرات السكر</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>مراقبة ضغط الدم</h3>
+                    <ul>
+                        <li>قياس دقيق لضغط الدم وليس تقريبي</li>
+                        <li>نظام متابعة خاص لمرضى الضغط</li>
+                        <li>مراقبة الصحة النفسية ومستويات التوتر والقلق</li>
+                        <li>توفير تقارير دورية عن الحالة الصحية</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>مراقبة نبضات القلب</h3>
+                    <ul>
+                        <li>قياس دقيق لنبضات القلب وليس تقريبي</li>
+                        <li>نظام متابعة خاص لمرضى القلب</li>
+                        <li>كشف عدم انتظام ضربات القلب</li>
+                        <li>تنبيهات فورية في الحالات الطارئة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="highlight-section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>الخصائص المميزة</h2>
+            </div>
+            
+            <div class="size-feature fade-in">
+                <h3 style="color: white; font-size: 1.8rem; margin-bottom: 1.5rem; text-align: center;">تقنية القياس المتغيرة</h3>
+                <p style="text-align: center; margin-bottom: 2rem; opacity: 0.9;">تمتاز ساعة Riri الذكية بتقنية قياس متطورة حيث يبلغ قياسها الأساسي 6.5 إنش. في حالات الطوارئ والحوادث، تتفعل الساعة تلقائياً نظاماً خاصاً يحول قياسها إلى 12 إنش لتوفير رؤية أوضح للمعلومات الحيوية.</p>
+                
+                <div class="size-images">
+                    <div class="size-img">
+                        <div class="image-placeholder">6.5 إنش</div>
+                        <div style="font-weight: bold;">الحجم الأساسي</div>
+                    </div>
+                    <div class="size-img">
+                        <div class="image-placeholder">10 إنش</div>
+                        <div style="font-weight: bold;">حجم وسيط</div>
+                    </div>
+                    <div class="size-img">
+                        <div class="image-placeholder">12 إنش</div>
+                        <div style="font-weight: bold;">حجم الطوارئ</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sensor-feature fade-in">
+                <h3 style="color: white; font-size: 1.8rem; margin-bottom: 1.5rem; text-align: center;">مستشعرات دقيقة غير محسوسة</h3>
+                <p style="text-align: center; margin-bottom: 2rem; opacity: 0.9;">تتميز ساعة Riri الذكية بمستشعرات فائقة الدقة مصممة لتخترق الجلد بلطف دون أن يشعر المستخدم بأي انزعاج أو ألم. هذه المستشعرات شبه غير مرئية لكنها توفر قياسات طبية دقيقة جداً.</p>
+                
+                <div class="sensor-images">
+                    <div class="sensor-img">
+                        <div class="image-placeholder" style="width: 100px; height: 100px;">مستشعرات</div>
+                        <div style="font-weight: bold;">دقيقة جداً</div>
+                    </div>
+                    <div class="sensor-img">
+                        <div class="image-placeholder" style="width: 100px; height: 100px;">تقنية</div>
+                        <div style="font-weight: bold;">متطورة</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p style="font-size: 1.2rem; margin-bottom: 1rem;">© 2023 Riri Smartwatch - مشروع الجامعة</p>
+            <p>تصميم وتطوير: رياحين جمعة شعيب - قسم هندسة الانتاج والمعادن - فرع CAD/CAM</p>
+        </div>
+    </footer>
+
+    <script>
+        // إضافة تأثيرات ظهور عند التمرير
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInOnScroll = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeElements.forEach(el => {
+                el.style.opacity = 0;
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                fadeInOnScroll.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
